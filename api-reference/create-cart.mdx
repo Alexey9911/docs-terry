@@ -1,6 +1,6 @@
 ---
 title: "Create Cart"
-description: "Generate a checkout cart with pricing and shipping estimates"
+description: "Generate checkout cart with pricing"
 ---
 
 ## Endpoint
@@ -9,61 +9,30 @@ description: "Generate a checkout cart with pricing and shipping estimates"
 POST /v1/carts
 ```
 
-Creates a checkout cart from one or more marketplace product URLs with pricing breakdown including shipping, tax, and service fees.
-
-## Request Body
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `items` | array | Yes | Array of product items |
-| `items[].product_url` | string | Yes | Amazon or eBay product URL |
-| `items[].quantity` | integer | Yes | Quantity (1-10) |
-| `ship_to_country` | string | Yes | ISO 3166-1 alpha-2 country code |
-| `ship_to_postal_code` | string | No | Postal code for accurate shipping/tax |
-
-### Example Request
+## Request
 
 ```bash
 curl -X POST https://api.sp3ndpay.shop/v1/carts \
-  -H "Authorization: Bearer sp3ndpay_live_xxxxxxxxxxxxxxxxxx" \
+  -H "Authorization: Bearer sp3ndpay_live_xxx" \
   -H "Content-Type: application/json" \
   -d '{
-    "items": [
-      {
-        "product_url": "https://www.amazon.com/dp/B0CDEMO123",
-        "quantity": 1
-      }
-    ],
+    "items": [{"product_url": "https://www.amazon.com/dp/B0CDEMO123", "quantity": 1}],
     "ship_to_country": "US",
     "ship_to_postal_code": "10001"
   }'
 ```
 
-```javascript
-const response = await fetch('https://api.sp3ndpay.shop/v1/carts', {
-  method: 'POST',
-  headers: {
-    'Authorization': `Bearer ${apiKey}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    items: [
-      {
-        product_url: 'https://www.amazon.com/dp/B0CDEMO123',
-        quantity: 1
-      }
-    ],
-    ship_to_country: 'US',
-    ship_to_postal_code: '10001'
-  })
-});
+## Parameters
 
-const cart = await response.json();
-```
+| Parameter | Type | Required |
+|-----------|------|----------|
+| `items` | array | Yes |
+| `items[].product_url` | string | Yes |
+| `items[].quantity` | integer | Yes |
+| `ship_to_country` | string | Yes |
+| `ship_to_postal_code` | string | No |
 
 ## Response
-
-### Success Response
 
 ```json
 {
@@ -77,228 +46,39 @@ const cart = await response.json();
     "service_fee": 2.68,
     "total": 109.27,
     "expires_at": "2026-05-04T18:30:00Z",
-    "items": [
-      {
-        "id": "item_01",
-        "marketplace": "amazon",
-        "title": "Wireless Bluetooth Headphones - Premium Sound Quality",
-        "image_url": "https://cdn.sp3ndpay.shop/products/abc123.jpg",
-        "product_url": "https://www.amazon.com/dp/B0CDEMO123",
-        "quantity": 1,
-        "unit_price": 89.99,
-        "total_price": 89.99
-      }
-    ]
+    "items": [...]
   }
 }
 ```
-
-### Response Fields
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | string | Unique cart identifier |
-| `status` | string | Cart status: `ready`, `expired`, `processing` |
-| `currency` | string | Currency code (USD, EUR, etc.) |
-| `subtotal` | number | Sum of all item prices |
-| `shipping` | number | Estimated shipping cost |
-| `tax` | number | Estimated tax amount |
-| `service_fee` | number | Sp3ndPay service fee |
-| `total` | number | Final total amount |
-| `expires_at` | string | ISO 8601 timestamp when cart expires |
-| `items` | array | Array of cart items |
 
 ## Cart Expiration
 
 <Warning>
-  Carts expire after 30 minutes. Prices and availability can change. Create a new cart if expired.
+  Carts expire after 30 minutes. Create new cart if expired.
 </Warning>
 
-Expired carts return:
+## Errors
 
-```json
-{
-  "error": {
-    "code": "cart_expired",
-    "message": "This cart has expired. Create a new cart to continue.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-## Multiple Items
-
-Add multiple products to a single cart:
-
-```json
-{
-  "items": [
-    {
-      "product_url": "https://www.amazon.com/dp/B0CDEMO123",
-      "quantity": 2
-    },
-    {
-      "product_url": "https://www.amazon.com/dp/B0CDEMO456",
-      "quantity": 1
-    }
-  ],
-  "ship_to_country": "US",
-  "ship_to_postal_code": "10001"
-}
-```
-
-## Shipping Estimates
-
-Shipping costs are estimated based on:
-
-- Destination country and postal code
-- Product size and weight
-- Marketplace shipping policies
-- Selected shipping method
-
-<Note>
-  Provide `ship_to_postal_code` for more accurate shipping and tax estimates.
-</Note>
-
-## Error Responses
-
-### Product Unavailable
-
+**Product Unavailable:**
 ```json
 {
   "error": {
     "code": "product_unavailable",
-    "message": "One or more products are unavailable.",
-    "details": {
-      "unavailable_items": [
-        "https://www.amazon.com/dp/B0CDEMO123"
-      ]
-    },
-    "request_id": "req_abc123"
+    "message": "One or more products unavailable"
   }
 }
 ```
 
-**HTTP Status**: `400 Bad Request`
-
-### Shipping Unavailable
-
+**Shipping Unavailable:**
 ```json
 {
   "error": {
     "code": "shipping_unavailable",
-    "message": "Shipping to this destination is not available for one or more items.",
-    "request_id": "req_abc123"
+    "message": "Cannot ship to destination"
   }
 }
 ```
-
-**HTTP Status**: `400 Bad Request`
-
-### Invalid Quantity
-
-```json
-{
-  "error": {
-    "code": "invalid_quantity",
-    "message": "Quantity must be between 1 and 10.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `400 Bad Request`
-
-### Invalid Country Code
-
-```json
-{
-  "error": {
-    "code": "invalid_country",
-    "message": "Invalid country code. Use ISO 3166-1 alpha-2 format.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `400 Bad Request`
-
-## Country Codes
-
-Use ISO 3166-1 alpha-2 country codes:
-
-| Country | Code |
-|---------|------|
-| United States | `US` |
-| United Kingdom | `GB` |
-| Canada | `CA` |
-| Germany | `DE` |
-| France | `FR` |
-| Australia | `AU` |
-| Japan | `JP` |
-
-See [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) for complete list.
-
-## Use Cases
-
-### Single Product Checkout
-
-```javascript
-async function createSingleProductCart(productUrl, country, postalCode) {
-  const cart = await fetch('https://api.sp3ndpay.shop/v1/carts', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${apiKey}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      items: [{ product_url: productUrl, quantity: 1 }],
-      ship_to_country: country,
-      ship_to_postal_code: postalCode
-    })
-  });
-  
-  return cart.json();
-}
-```
-
-### Bulk Order Cart
-
-```javascript
-async function createBulkCart(productUrls, country) {
-  const items = productUrls.map(url => ({
-    product_url: url,
-    quantity: 1
-  }));
-  
-  const cart = await fetch('https://api.sp3ndpay.shop/v1/carts', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${apiKey}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      items,
-      ship_to_country: country
-    })
-  });
-  
-  return cart.json();
-}
-```
-
-## Rate Limits
-
-Cart creation rate limits:
-
-| Tier | Requests per Minute |
-|------|---------------------|
-| **Free** | 20 |
-| **Pro** | 200 |
-| **Enterprise** | Custom |
-
-## Next Steps
 
 <Card title="Create Order" icon="file-invoice" href="/api-reference/create-order">
-  Convert cart into an order with delivery details
+  Next: Create order
 </Card>

@@ -1,6 +1,6 @@
 ---
 title: "Preview Product"
-description: "Fetch product details from Amazon or eBay URLs"
+description: "Fetch product details from marketplace URLs"
 ---
 
 ## Endpoint
@@ -9,222 +9,72 @@ description: "Fetch product details from Amazon or eBay URLs"
 POST /v1/products/preview
 ```
 
-Fetches basic product information from a supported marketplace URL without creating an order.
-
-## Request Body
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `url` | string | Yes | Amazon or eBay product URL |
-
-### Example Request
+## Request
 
 ```bash
 curl -X POST https://api.sp3ndpay.shop/v1/products/preview \
-  -H "Authorization: Bearer sp3ndpay_live_xxxxxxxxxxxxxxxxxx" \
+  -H "Authorization: Bearer sp3ndpay_live_xxx" \
   -H "Content-Type: application/json" \
-  -d '{
-    "url": "https://www.amazon.com/dp/B0CDEMO123"
-  }'
+  -d '{"url": "https://www.amazon.com/dp/B0CDEMO123"}'
 ```
 
-```javascript
-const response = await fetch('https://api.sp3ndpay.shop/v1/products/preview', {
-  method: 'POST',
-  headers: {
-    'Authorization': `Bearer ${apiKey}`,
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    url: 'https://www.amazon.com/dp/B0CDEMO123'
-  })
-});
+## Parameters
 
-const data = await response.json();
-```
+| Parameter | Type | Required |
+|-----------|------|----------|
+| `url` | string | Yes |
 
 ## Response
-
-### Success Response
 
 ```json
 {
   "product": {
     "marketplace": "amazon",
-    "title": "Wireless Bluetooth Headphones - Premium Sound Quality",
-    "image_url": "https://cdn.sp3ndpay.shop/products/abc123.jpg",
+    "title": "Wireless Headphones",
+    "image_url": "https://cdn.sp3ndpay.shop/products/abc.jpg",
     "product_url": "https://www.amazon.com/dp/B0CDEMO123",
     "currency": "USD",
     "price": 89.99,
-    "availability": "in_stock",
-    "estimated_delivery": "3-5 business days"
+    "availability": "in_stock"
   }
 }
 ```
 
-### Response Fields
+## Supported URLs
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `marketplace` | string | Source marketplace: `amazon` or `ebay` |
-| `title` | string | Product title from marketplace |
-| `image_url` | string | Product image URL (cached) |
-| `product_url` | string | Original marketplace URL |
-| `currency` | string | Price currency code (USD, EUR, etc.) |
-| `price` | number | Product price in specified currency |
-| `availability` | string | Stock status: `in_stock`, `out_of_stock`, `limited` |
-| `estimated_delivery` | string | Estimated delivery timeframe (optional) |
-
-## Supported URL Formats
-
-### Amazon
-
+**Amazon:**
 ```txt
 https://www.amazon.com/dp/B0CDEMO123
-https://www.amazon.com/product-name/dp/B0CDEMO123
 https://amzn.to/shortlink
-https://www.amazon.co.uk/dp/B0CDEMO123
-https://www.amazon.de/dp/B0CDEMO123
 ```
 
-### eBay
-
+**eBay:**
 ```txt
 https://www.ebay.com/itm/256000000000
-https://www.ebay.com/itm/product-title-256000000000
-https://www.ebay.co.uk/itm/256000000000
 ```
 
-## Error Responses
+## Errors
 
-### Invalid URL
-
+**Invalid URL:**
 ```json
 {
   "error": {
     "code": "invalid_url",
-    "message": "The provided URL is not a valid Amazon or eBay product link.",
-    "request_id": "req_abc123"
+    "message": "Not a valid Amazon or eBay link"
   }
 }
 ```
 
-**HTTP Status**: `400 Bad Request`
-
-### Product Unavailable
-
+**Product Unavailable:**
 ```json
 {
   "error": {
     "code": "product_unavailable",
-    "message": "This product is currently unavailable or has been removed.",
-    "request_id": "req_abc123"
+    "message": "Product is unavailable or removed"
   }
 }
 ```
-
-**HTTP Status**: `404 Not Found`
-
-### Unsupported Marketplace
-
-```json
-{
-  "error": {
-    "code": "unsupported_marketplace",
-    "message": "This marketplace is not currently supported.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `400 Bad Request`
-
-### Region Restricted
-
-```json
-{
-  "error": {
-    "code": "region_restricted",
-    "message": "This product cannot be shipped to the requested destination.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `403 Forbidden`
-
-## Use Cases
-
-### Display Product Before Checkout
-
-Show users product details before they commit to checkout:
-
-```javascript
-async function showProductPreview(productUrl) {
-  const preview = await fetchProductPreview(productUrl);
-  
-  displayProduct({
-    title: preview.product.title,
-    image: preview.product.image_url,
-    price: preview.product.price,
-    currency: preview.product.currency,
-    availability: preview.product.availability
-  });
-}
-```
-
-### Validate Product URL
-
-Check if a URL is valid before creating a cart:
-
-```javascript
-async function validateProductUrl(url) {
-  try {
-    const preview = await fetchProductPreview(url);
-    return preview.product.availability === 'in_stock';
-  } catch (error) {
-    return false;
-  }
-}
-```
-
-### Price Monitoring
-
-Track product prices over time:
-
-```javascript
-async function checkPriceChange(productUrl, lastKnownPrice) {
-  const preview = await fetchProductPreview(productUrl);
-  const currentPrice = preview.product.price;
-  
-  if (currentPrice < lastKnownPrice) {
-    notifyUser('Price dropped!', currentPrice);
-  }
-}
-```
-
-## Important Notes
-
-<Note>
-  Product previews do not create orders or reserve inventory. Prices and availability can change between preview and checkout.
-</Note>
-
-<Warning>
-  Preview data is cached for up to 5 minutes. Real-time price changes may not be reflected immediately.
-</Warning>
-
-## Rate Limits
-
-Product preview endpoint rate limits:
-
-| Tier | Requests per Minute |
-|------|---------------------|
-| **Free** | 30 |
-| **Pro** | 300 |
-| **Enterprise** | Custom |
-
-## Next Steps
 
 <Card title="Create Cart" icon="cart-shopping" href="/api-reference/create-cart">
-  Convert product preview into a checkout cart
+  Next: Create checkout cart
 </Card>

@@ -1,56 +1,36 @@
 ---
 title: "How It Works"
-description: "From product link to delivery tracking in 5 simple steps"
+description: "From product link to delivery in 5 simple steps"
 ---
 
 ## The Checkout Flow
 
-Sp3ndPay turns marketplace product URLs into crypto-payable orders. The entire process happens in one dashboard without switching between multiple sites or services.
-
 <Steps>
   <Step title="Paste Product Link">
-    Select Amazon or eBay and paste a product URL. Sp3ndPay loads the product preview with title, image, and estimated pricing.
+    Select Amazon or eBay and paste a product URL. Preview loads without wallet connection.
   </Step>
   <Step title="Review Cart">
-    See the product details, quantity, subtotal, shipping estimate, tax estimate, and service fee before connecting your wallet.
+    See product details, quantity, subtotal, shipping, tax, and service fee.
   </Step>
-  <Step title="Choose Payment Asset">
-    Select SOL, USDC, or USDT as your payment method. The total is displayed in your chosen asset.
+  <Step title="Choose Payment">
+    Select SOL, USDC, or USDT. Connect wallet when ready.
   </Step>
-  <Step title="Add Delivery Details">
-    Connect your wallet and provide delivery information including name, address, and contact email.
+  <Step title="Add Delivery">
+    Provide delivery address and contact email.
   </Step>
   <Step title="Confirm Payment">
-    Approve the transaction from your wallet. After payment confirmation, receive your order ID and tracking link.
+    Approve transaction. Receive order ID and tracking link by email.
   </Step>
 </Steps>
 
-## What Happens After Payment
+## After Payment
 
-Once payment is confirmed:
+- Order enters fulfillment queue
+- Email sent with tracking link
+- Status updates as order progresses
+- Track anytime with order ID
 
-- **Order Created**: Your order enters the fulfillment queue
-- **Email Sent**: Tracking link and order ID sent to your email
-- **Order Processed**: Product sourced from the marketplace
-- **Shipment Tracking**: Status updates as the order moves through delivery
-- **Delivery Confirmation**: Final status when the order reaches destination
-
-## Key Features
-
-| Feature | Description |
-|---------|-------------|
-| **Preview Before Wallet** | Load product details without connecting your wallet first |
-| **Single Dashboard** | Cart preview, delivery, payment, and tracking in one place |
-| **Order ID Recovery** | Track orders anytime using your order ID |
-| **Email Notifications** | Receive tracking link by email for easy access |
-
-<Note>
-  Wallet connection is only required when you're ready to proceed with payment. You can preview products and pricing without any wallet interaction.
-</Note>
-
-## Supported URL Formats
-
-Sp3ndPay accepts standard product URLs from Amazon and eBay:
+## Supported URLs
 
 ```txt
 https://www.amazon.com/dp/B0CDEMO123
@@ -59,5 +39,5 @@ https://www.ebay.com/itm/256000000000
 ```
 
 <Card title="Try It Now" icon="play" href="https://sp3ndpay.shop">
-  Launch the Sp3ndPay dashboard
+  Launch the dashboard
 </Card>

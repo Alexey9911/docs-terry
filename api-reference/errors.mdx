@@ -1,489 +1,112 @@
 ---
 title: "Error Reference"
-description: "Complete list of API error codes and responses"
+description: "API error codes and responses"
 ---
 
-## Error Response Format
-
-All API errors follow a consistent JSON structure:
+## Error Format
 
 ```json
 {
   "error": {
     "code": "error_code",
-    "message": "Human-readable error description",
-    "request_id": "req_xxxxxxxxx",
-    "details": {
-      // Optional additional context
-    }
+    "message": "Human-readable description",
+    "request_id": "req_xxx"
   }
 }
 ```
-
-## Error Fields
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `code` | string | Machine-readable error code |
-| `message` | string | Human-readable error description |
-| `request_id` | string | Unique request identifier for support |
-| `details` | object | Optional additional error context |
 
 ## HTTP Status Codes
 
-| Status Code | Meaning |
-|-------------|---------|
-| `400` | Bad Request - Invalid parameters or request format |
-| `401` | Unauthorized - Missing or invalid API key |
-| `403` | Forbidden - Valid credentials but insufficient permissions |
-| `404` | Not Found - Resource does not exist |
-| `429` | Too Many Requests - Rate limit exceeded |
-| `500` | Internal Server Error - Server-side error |
-| `503` | Service Unavailable - Temporary service disruption |
+| Code | Meaning |
+|------|---------|
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 429 | Rate Limit |
+| 500 | Server Error |
 
 ## Authentication Errors
 
-### invalid_api_key
-
+**invalid_api_key** (401)
 ```json
-{
-  "error": {
-    "code": "invalid_api_key",
-    "message": "The API key provided is invalid or has been revoked.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "invalid_api_key", "message": "API key invalid or revoked"}}
 ```
 
-**HTTP Status**: `401`  
-**Cause**: API key is malformed, revoked, or doesn't exist  
-**Solution**: Verify your API key and regenerate if necessary
-
-### missing_api_key
-
+**missing_api_key** (401)
 ```json
-{
-  "error": {
-    "code": "missing_api_key",
-    "message": "No API key provided in Authorization header.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "missing_api_key", "message": "No API key in header"}}
 ```
 
-**HTTP Status**: `401`  
-**Cause**: Authorization header is missing  
-**Solution**: Include `Authorization: Bearer YOUR_API_KEY` header
-
-### expired_api_key
-
+**rate_limit_exceeded** (429)
 ```json
-{
-  "error": {
-    "code": "expired_api_key",
-    "message": "This API key has expired. Generate a new key.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "rate_limit_exceeded", "message": "Rate limit exceeded"}}
 ```
-
-**HTTP Status**: `401`  
-**Cause**: API key has passed its expiration date  
-**Solution**: Generate a new API key
-
-## Rate Limiting Errors
-
-### rate_limit_exceeded
-
-```json
-{
-  "error": {
-    "code": "rate_limit_exceeded",
-    "message": "Rate limit exceeded. Retry after 60 seconds.",
-    "request_id": "req_abc123",
-    "details": {
-      "retry_after": 60,
-      "limit": 60,
-      "window": "minute"
-    }
-  }
-}
-```
-
-**HTTP Status**: `429`  
-**Cause**: Too many requests in the rate limit window  
-**Solution**: Wait for `retry_after` seconds before retrying
 
 ## Product Errors
 
-### invalid_url
-
+**invalid_url** (400)
 ```json
-{
-  "error": {
-    "code": "invalid_url",
-    "message": "The provided URL is not a valid Amazon or eBay product link.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "invalid_url", "message": "Not valid Amazon or eBay link"}}
 ```
 
-**HTTP Status**: `400`  
-**Cause**: URL format is invalid or not from a supported marketplace  
-**Solution**: Verify the URL is a valid Amazon or eBay product link
-
-### product_unavailable
-
+**product_unavailable** (404)
 ```json
-{
-  "error": {
-    "code": "product_unavailable",
-    "message": "This product is currently unavailable or has been removed.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "product_unavailable", "message": "Product unavailable"}}
 ```
 
-**HTTP Status**: `404`  
-**Cause**: Product is out of stock, delisted, or restricted  
-**Solution**: Try a different product or check marketplace availability
-
-### unsupported_marketplace
-
+**unsupported_marketplace** (400)
 ```json
-{
-  "error": {
-    "code": "unsupported_marketplace",
-    "message": "This marketplace is not currently supported.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "unsupported_marketplace", "message": "Marketplace not supported"}}
 ```
-
-**HTTP Status**: `400`  
-**Cause**: URL is from an unsupported marketplace  
-**Solution**: Use Amazon or eBay product URLs only
-
-### region_restricted
-
-```json
-{
-  "error": {
-    "code": "region_restricted",
-    "message": "This product cannot be shipped to the requested destination.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `403`  
-**Cause**: Product has shipping restrictions for the destination  
-**Solution**: Try a different product or destination
 
 ## Cart Errors
 
-### cart_not_found
-
+**cart_not_found** (404)
 ```json
-{
-  "error": {
-    "code": "cart_not_found",
-    "message": "The specified cart does not exist or has expired.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "cart_not_found", "message": "Cart not found or expired"}}
 ```
 
-**HTTP Status**: `404`  
-**Cause**: Cart ID is invalid or cart has expired  
-**Solution**: Create a new cart
-
-### cart_expired
-
+**cart_expired** (400)
 ```json
-{
-  "error": {
-    "code": "cart_expired",
-    "message": "This cart has expired. Create a new cart to continue.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "cart_expired", "message": "Cart expired, create new"}}
 ```
 
-**HTTP Status**: `400`  
-**Cause**: Cart exceeded 30-minute expiration window  
-**Solution**: Create a new cart with updated pricing
-
-### shipping_unavailable
-
+**shipping_unavailable** (400)
 ```json
-{
-  "error": {
-    "code": "shipping_unavailable",
-    "message": "Shipping to this destination is not available for one or more items.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "shipping_unavailable", "message": "Cannot ship to destination"}}
 ```
-
-**HTTP Status**: `400`  
-**Cause**: Items cannot ship to the specified destination  
-**Solution**: Remove restricted items or change destination
-
-### invalid_quantity
-
-```json
-{
-  "error": {
-    "code": "invalid_quantity",
-    "message": "Quantity must be between 1 and 10.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `400`  
-**Cause**: Quantity is outside allowed range  
-**Solution**: Set quantity between 1 and 10
 
 ## Order Errors
 
-### order_not_found
-
+**order_not_found** (404)
 ```json
-{
-  "error": {
-    "code": "order_not_found",
-    "message": "No order found with the specified ID or number.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "order_not_found", "message": "Order not found"}}
 ```
 
-**HTTP Status**: `404`  
-**Cause**: Order ID or number doesn't exist  
-**Solution**: Verify the order ID format and value
-
-### invalid_order_id
-
+**invalid_address** (400)
 ```json
-{
-  "error": {
-    "code": "invalid_order_id",
-    "message": "Order ID must be in format 'ord_xxx' or 'SP3ND-XXXXXX'.",
-    "request_id": "req_abc123"
-  }
-}
+{"error": {"code": "invalid_address", "message": "Address invalid or incomplete"}}
 ```
 
-**HTTP Status**: `400`  
-**Cause**: Order ID format is incorrect  
-**Solution**: Use format `ord_xxx` or `SP3ND-XXXXXX`
-
-### invalid_address
-
+**wallet_screening_failed** (403)
 ```json
-{
-  "error": {
-    "code": "invalid_address",
-    "message": "The shipping address is invalid or incomplete.",
-    "request_id": "req_abc123",
-    "details": {
-      "missing_fields": ["postal_code", "region"]
-    }
-  }
-}
+{"error": {"code": "wallet_screening_failed", "message": "Wallet failed screening"}}
 ```
 
-**HTTP Status**: `400`  
-**Cause**: Required address fields are missing or invalid  
-**Solution**: Provide all required address fields
+## Best Practices
 
-### invalid_payment_asset
+**Retry Logic:**
+- Retry 429 and 5xx errors with exponential backoff
+- Don't retry 4xx errors (except 429)
 
-```json
-{
-  "error": {
-    "code": "invalid_payment_asset",
-    "message": "Payment asset must be SOL, USDC, or USDT.",
-    "request_id": "req_abc123"
-  }
-}
-```
+**Logging:**
+- Always log `request_id` for support
 
-**HTTP Status**: `400`  
-**Cause**: Unsupported payment asset specified  
-**Solution**: Use `SOL`, `USDC`, or `USDT`
-
-### wallet_screening_failed
-
-```json
-{
-  "error": {
-    "code": "wallet_screening_failed",
-    "message": "The payment wallet did not pass compliance screening.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `403`  
-**Cause**: Wallet flagged by compliance screening  
-**Solution**: Use a different wallet or contact support
-
-## Validation Errors
-
-### invalid_country
-
-```json
-{
-  "error": {
-    "code": "invalid_country",
-    "message": "Invalid country code. Use ISO 3166-1 alpha-2 format.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `400`  
-**Cause**: Country code is not valid ISO 3166-1 alpha-2  
-**Solution**: Use two-letter country codes (US, GB, CA, etc.)
-
-### invalid_email
-
-```json
-{
-  "error": {
-    "code": "invalid_email",
-    "message": "The email address provided is invalid.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `400`  
-**Cause**: Email format is invalid  
-**Solution**: Provide a valid email address
-
-### missing_required_field
-
-```json
-{
-  "error": {
-    "code": "missing_required_field",
-    "message": "Required field is missing from request.",
-    "request_id": "req_abc123",
-    "details": {
-      "field": "customer_email"
-    }
-  }
-}
-```
-
-**HTTP Status**: `400`  
-**Cause**: Required request field is missing  
-**Solution**: Include all required fields
-
-## Server Errors
-
-### internal_error
-
-```json
-{
-  "error": {
-    "code": "internal_error",
-    "message": "An internal server error occurred. Please try again.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `500`  
-**Cause**: Unexpected server-side error  
-**Solution**: Retry the request. Contact support if persists
-
-### service_unavailable
-
-```json
-{
-  "error": {
-    "code": "service_unavailable",
-    "message": "Service temporarily unavailable. Please try again later.",
-    "request_id": "req_abc123"
-  }
-}
-```
-
-**HTTP Status**: `503`  
-**Cause**: Temporary service disruption or maintenance  
-**Solution**: Wait and retry. Check status page for updates
-
-## Error Handling Best Practices
-
-### Retry Logic
-
-Implement exponential backoff for retryable errors:
-
-```javascript
-async function retryRequest(fn, maxRetries = 3) {
-  for (let i = 0; i < maxRetries; i++) {
-    try {
-      return await fn();
-    } catch (error) {
-      if (error.status === 429 || error.status >= 500) {
-        const delay = Math.pow(2, i) * 1000;
-        await sleep(delay);
-        continue;
-      }
-      throw error;
-    }
-  }
-  throw new Error('Max retries exceeded');
-}
-```
-
-### User-Friendly Messages
-
-Map error codes to user-friendly messages:
-
-```javascript
-const errorMessages = {
-  'product_unavailable': 'This product is currently unavailable. Please try another item.',
-  'shipping_unavailable': 'We cannot ship this item to your location.',
-  'wallet_screening_failed': 'Payment wallet verification failed. Please use a different wallet.',
-  'rate_limit_exceeded': 'Too many requests. Please wait a moment and try again.'
-};
-
-function getUserMessage(errorCode) {
-  return errorMessages[errorCode] || 'An error occurred. Please try again.';
-}
-```
-
-### Logging Request IDs
-
-Always log `request_id` for support inquiries:
-
-```javascript
-try {
-  const order = await createOrder(data);
-} catch (error) {
-  console.error('Order creation failed', {
-    requestId: error.request_id,
-    code: error.code,
-    message: error.message
-  });
-}
-```
-
-## Getting Help
-
-When contacting support, include:
-
-- **Request ID**: From the error response
-- **Error Code**: The `code` field value
-- **Timestamp**: When the error occurred
-- **Request Details**: Endpoint and parameters used
+**User Messages:**
+- Map error codes to user-friendly messages
+- Don't expose technical details to users
 
 <Card title="Contact Support" icon="life-ring" href="/support/contact">
-  Get help with API errors
+  Get help with errors
 </Card>
