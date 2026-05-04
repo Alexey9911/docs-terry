@@ -1,0 +1,121 @@
+---
+title: "Crypto Payments"
+description: "Pay with SOL, USDC, or USDT from your Solana wallet"
+---
+
+## Supported Payment Assets
+
+Sp3ndPay accepts Solana-based payments in three primary assets:
+
+<CardGroup cols={3}>
+  <Card title="SOL" icon="coins">
+    Native Solana token
+  </Card>
+  <Card title="USDC" icon="dollar-sign">
+    USD Coin stablecoin
+  </Card>
+  <Card title="USDT" icon="dollar-sign">
+    Tether stablecoin
+  </Card>
+</CardGroup>
+
+## How Payment Works
+
+<Steps>
+  <Step title="Select Asset">
+    Choose your preferred payment asset from the dashboard. The total updates to show the amount in your selected token.
+  </Step>
+  <Step title="Connect Wallet">
+    Connect your Solana-compatible wallet when ready to proceed with payment.
+  </Step>
+  <Step title="Review Total">
+    Confirm the final amount including all fees and conversion rates.
+  </Step>
+  <Step title="Approve Transaction">
+    Approve the payment transaction from your wallet. Include the payment memo if required.
+  </Step>
+  <Step title="Confirmation">
+    Payment is detected and matched to your order. Order status updates to "Paid".
+  </Step>
+</Steps>
+
+## Supported Wallets
+
+Any Solana-compatible wallet works with Sp3ndPay:
+
+- **Phantom** - Most popular Solana wallet
+- **Solflare** - Feature-rich web and mobile wallet
+- **Backpack** - Multi-chain wallet with Solana support
+- **Ledger** - Hardware wallet support via Solana app
+- **Other Solana Wallets** - Any wallet supporting standard Solana transactions
+
+<Note>
+  Sp3ndPay never asks for your seed phrase, private keys, or wallet recovery phrases. You approve all transactions directly from your wallet.
+</Note>
+
+## Pricing Breakdown
+
+Every cart shows a transparent breakdown:
+
+| Component | Description |
+|-----------|-------------|
+| **Subtotal** | Product price from marketplace |
+| **Shipping** | Estimated shipping cost to destination |
+| **Tax** | Estimated tax based on destination |
+| **Service Fee** | Sp3ndPay processing fee |
+| **Total** | Final amount in selected crypto asset |
+
+## Payment Memo
+
+Some orders require a payment memo for tracking:
+
+```txt
+Memo: SP3ND-184920
+```
+
+The memo links your wallet transaction to your order ID. Make sure to include it when approving the payment if displayed in the dashboard.
+
+## Non-Custodial Flow
+
+Sp3ndPay uses a non-custodial payment model:
+
+- **You Control Your Wallet**: Approve payments from your own wallet
+- **No Deposits**: No need to deposit funds to Sp3ndPay first
+- **Direct Transactions**: Payment goes directly to the fulfillment flow
+- **No Seed Phrases**: Sp3ndPay never requests wallet recovery information
+
+## Payment Confirmation
+
+After approving the transaction:
+
+1. **Transaction Broadcast**: Your wallet broadcasts the transaction to Solana
+2. **Confirmation Wait**: Sp3ndPay waits for blockchain confirmation
+3. **Order Update**: Order status changes from "Created" to "Paid"
+4. **Email Notification**: Confirmation email sent with order ID
+
+Typical confirmation time: 30 seconds to 2 minutes depending on network conditions.
+
+## Failed Payments
+
+If a payment fails:
+
+- **Insufficient Balance**: Ensure you have enough tokens plus gas fees
+- **Network Issues**: Retry after network congestion clears
+- **Wrong Memo**: Double-check the payment memo if required
+- **Wallet Rejection**: Approve the transaction in your wallet
+
+<Warning>
+  Orders expire after a set time. If payment is not confirmed within the window, you'll need to create a new cart.
+</Warning>
+
+## Privacy and Screening
+
+<Note>
+  For standard purchases below $10K, Sp3ndPay minimizes identity collection. Wallets may be screened for sanctions and compliance risk.
+</Note>
+
+Delivery information is collected only when needed to fulfill an order. See [Privacy](/security/privacy) and [Wallet Screening](/security/wallet-screening) for details.
+
+<Card title="Make Your First Payment" icon="wallet" href="/first-order">
+  Complete your first crypto checkout
+</Card>

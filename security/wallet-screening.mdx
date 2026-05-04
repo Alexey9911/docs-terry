@@ -1,0 +1,180 @@
+---
+title: "Wallet Screening"
+description: "Compliance checks for sanctions and risk assessment"
+---
+
+## Overview
+
+Sp3ndPay screens wallets for OFAC compliance and sanctions risk. This is a legal requirement for operating a crypto payment service and helps protect both users and the platform.
+
+## What is Wallet Screening?
+
+Wallet screening checks if a wallet address is associated with:
+
+- **OFAC Sanctions**: US Treasury sanctioned addresses
+- **Known Scams**: Addresses linked to fraud or theft
+- **High-Risk Activity**: Patterns indicating illicit use
+- **Blocked Jurisdictions**: Regions with legal restrictions
+
+<Note>
+  Wallet screening is automated and happens in seconds. Most legitimate wallets pass without issue.
+</Note>
+
+## When Screening Happens
+
+Your wallet is screened:
+
+1. **Before Payment**: When you connect your wallet to checkout
+2. **During Payment**: When the transaction is detected
+3. **Periodic Checks**: For ongoing compliance monitoring
+
+## What We Check
+
+| Check Type | Description |
+|------------|-------------|
+| **Sanctions Lists** | OFAC SDN list and other regulatory lists |
+| **Risk Scoring** | Transaction history and activity patterns |
+| **Jurisdiction** | Geographic restrictions based on regulations |
+| **Blacklists** | Known scam or theft-related addresses |
+
+## Screening Results
+
+### Approved
+
+Most wallets are approved immediately:
+
+- **Green Light**: Proceed with checkout
+- **No Delays**: Payment processed normally
+- **No Additional Info**: No further verification needed
+
+### Flagged
+
+Some wallets may be flagged for review:
+
+- **Manual Review**: Support team reviews the case
+- **Additional Info**: May request transaction context
+- **Resolution Time**: Typically 24-48 hours
+
+### Blocked
+
+Wallets matching sanctions lists are blocked:
+
+- **Cannot Proceed**: Checkout is prevented
+- **No Appeal**: Sanctions compliance is non-negotiable
+- **Alternative Wallet**: Use a different wallet if available
+
+<Warning>
+  Using a sanctioned wallet or attempting to bypass screening may result in permanent platform ban and legal consequences.
+</Warning>
+
+## Why This Matters
+
+Wallet screening protects:
+
+- **Legal Compliance**: Meets regulatory requirements
+- **Platform Security**: Prevents illicit activity
+- **User Safety**: Reduces fraud and scam risk
+- **Business Continuity**: Maintains banking and payment relationships
+
+## Privacy and Screening
+
+Screening checks your wallet address against public databases:
+
+- **Public Data**: Uses blockchain and public sanctions lists
+- **No Personal Info**: Doesn't require identity documents
+- **Automated**: No human review for approved wallets
+- **Minimal Logging**: Only flagged wallets are logged
+
+Your wallet address is already public on the blockchain. Screening doesn't expose additional information.
+
+## KYC Requirements
+
+For standard purchases below $10K:
+
+- **No KYC**: Identity verification not required
+- **Wallet Screening Only**: Automated compliance checks
+- **Delivery Info**: Only shipping details collected
+
+For purchases above $10K or flagged transactions:
+
+- **Enhanced Verification**: May require identity documents
+- **Source of Funds**: May request transaction context
+- **Manual Review**: Support team involvement
+
+<Note>
+  The $10K threshold is cumulative over a rolling 30-day period, not per transaction.
+</Note>
+
+## Common Screening Issues
+
+**New Wallet Flagged**  
+Brand new wallets with no history may be flagged. Provide transaction context to support.
+
+**Exchange Withdrawal**  
+Wallets receiving funds from exchanges are usually fine. Centralized exchanges already perform KYC.
+
+**Mixer/Tumbler Use**  
+Wallets receiving funds from mixers or tumblers may be flagged or blocked.
+
+**Shared Wallet**  
+If you share a wallet with others, their activity may affect screening results.
+
+## Best Practices
+
+To avoid screening issues:
+
+1. **Use Clean Wallets**: Avoid wallets with suspicious transaction history
+2. **Direct Transfers**: Transfer funds directly from exchanges or known sources
+3. **Avoid Mixers**: Don't use privacy mixers before checkout
+4. **Separate Wallets**: Use dedicated wallets for shopping vs. other activities
+5. **Legitimate Sources**: Ensure funds come from legitimate sources
+
+## Screening vs. Privacy
+
+Wallet screening is designed to be minimally invasive:
+
+- **No Account Required**: Screening happens without account creation
+- **No Identity Check**: Wallet address only for standard orders
+- **Automated Process**: No human review unless flagged
+- **Public Data**: Uses only publicly available information
+
+This balances compliance requirements with privacy-conscious design.
+
+## Appeals and Support
+
+If your wallet is flagged:
+
+1. **Contact Support**: Reach out via Telegram or email
+2. **Provide Context**: Explain the source of funds if needed
+3. **Alternative Wallet**: Consider using a different wallet
+4. **Wait for Review**: Manual reviews take 24-48 hours
+
+<Warning>
+  Providing false information during appeals may result in permanent ban.
+</Warning>
+
+## Regulatory Background
+
+Wallet screening is required by:
+
+- **Bank Secrecy Act (BSA)**: US anti-money laundering law
+- **OFAC Regulations**: US Treasury sanctions enforcement
+- **FinCEN Guidance**: Crypto business compliance requirements
+- **State Regulations**: Money transmitter licensing requirements
+
+Sp3ndPay must comply with these regulations to operate legally.
+
+## Future Changes
+
+Screening policies may change based on:
+
+- **Regulatory Updates**: New compliance requirements
+- **Risk Assessment**: Evolving threat landscape
+- **Technology**: Improved screening tools
+- **Jurisdictional Changes**: New geographic restrictions
+
+Users will be notified of significant policy changes.
+
+<Card title="Learn About Privacy" icon="shield-halved" href="/security/privacy">
+  Understand data collection practices
+</Card>

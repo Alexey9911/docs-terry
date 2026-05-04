@@ -1,0 +1,139 @@
+---
+title: "Order Tracking"
+description: "Track your order from Created to Delivered with a single order ID"
+---
+
+## Overview
+
+Every Sp3ndPay order receives a unique order ID that can be used to check progress from payment confirmation to delivery. Track orders from the dashboard or via direct tracking URL.
+
+## Order ID Format
+
+```txt
+SP3ND-184920
+```
+
+Your order ID is provided immediately after payment confirmation and sent to your email. Keep it safe for future tracking.
+
+## How to Track
+
+<CardGroup cols={2}>
+  <Card title="Dashboard Panel" icon="desktop">
+    Enter your order ID in the tracking panel on the right side of the dashboard.
+  </Card>
+  <Card title="Direct URL" icon="link">
+    Visit the tracking page directly: `https://sp3ndpay.shop/track?order=YOUR_ORDER_ID`
+  </Card>
+</CardGroup>
+
+## Order Lifecycle
+
+<Steps>
+  <Step title="Created">
+    Order has been created and is waiting for payment confirmation.
+  </Step>
+  <Step title="Paid">
+    Payment has been detected and matched to the order.
+  </Step>
+  <Step title="Ordered">
+    Product has been sourced from the marketplace or fulfillment channel.
+  </Step>
+  <Step title="Shipped">
+    Order has shipment activity or carrier progress.
+  </Step>
+  <Step title="Delivered">
+    Order has reached the destination.
+  </Step>
+</Steps>
+
+## Status Definitions
+
+| Status | Description |
+|--------|-------------|
+| **Created** | Order created, awaiting payment |
+| **Paid** | Payment confirmed on blockchain |
+| **Ordered** | Product purchased from marketplace |
+| **Shipped** | Package in transit with carrier |
+| **Delivered** | Package arrived at destination |
+| **Cancelled** | Order could not be completed |
+| **Refunded** | Order refunded per support review |
+| **Failed** | Order could not be processed |
+
+## Tracking Timeline
+
+The tracking page displays a visual timeline showing:
+
+- **Completed Steps**: Highlighted with timestamps
+- **Current Step**: Your order's current position
+- **Pending Steps**: Future stages in the delivery process
+- **Last Updated**: Most recent status change timestamp
+
+## Email Notifications
+
+After checkout, Sp3ndPay sends an email containing:
+
+- Your order ID
+- Direct tracking link
+- Order summary
+- Estimated delivery timeframe (if available)
+
+<Note>
+  Email delivery acts as a recovery path for your order ID. If you lose your order ID, check your email inbox for the tracking link.
+</Note>
+
+## Tracking Without Email
+
+If you didn't receive the email or lost your order ID:
+
+1. Check your spam/junk folder
+2. Search your email for "SP3ND-" to find the order ID
+3. Contact support with your wallet address and approximate order date
+
+## Delivery Estimates
+
+Delivery timeframes depend on:
+
+- **Marketplace**: Amazon vs eBay shipping speeds
+- **Product Location**: Warehouse or seller location
+- **Destination**: Domestic vs international shipping
+- **Shipping Method**: Standard, expedited, or express
+- **Customs**: International orders may require customs clearance
+
+Typical delivery ranges:
+
+| Destination | Timeframe |
+|-------------|-----------|
+| Domestic (US) | 3-7 business days |
+| International | 7-21 business days |
+| Express | 1-3 business days |
+
+## Tracking Issues
+
+**Order ID Not Found**  
+Double-check the order ID format. Ensure you're using the complete ID including "SP3ND-" prefix.
+
+**Status Not Updating**  
+Some stages may take longer depending on marketplace processing times. Allow 24-48 hours between status changes.
+
+**Delivery Delayed**  
+Check the tracking page for carrier updates. International orders may experience customs delays.
+
+<Warning>
+  Keep your order ID private. Anyone with your order ID can view the order status and delivery progress.
+</Warning>
+
+## Carrier Tracking
+
+Once shipped, some orders may include carrier tracking numbers:
+
+- **USPS**: United States Postal Service
+- **UPS**: United Parcel Service
+- **FedEx**: Federal Express
+- **DHL**: International shipping
+- **Regional Carriers**: Depending on destination
+
+Carrier tracking numbers (if available) will be displayed on the tracking page.
+
+<Card title="Track Your Order" icon="truck-fast" href="https://sp3ndpay.shop/track">
+  Enter your order ID to check status
+</Card>

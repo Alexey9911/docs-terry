@@ -1,55 +1,105 @@
-# Mintlify Starter Kit
+# Sp3ndPay Documentation
 
-Use the starter kit to get your docs deployed and ready to customize.
+Official documentation for [Sp3ndPay](https://sp3ndpay.shop) - a crypto checkout layer for buying from Amazon and eBay with Solana payments.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## About Sp3ndPay
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+Sp3ndPay lets you buy real-world products from Amazon and eBay using SOL, USDC, or USDT. Paste a product link, review the cart, pay from your wallet, and track delivery with a single order ID.
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+## Documentation Structure
 
-## AI-assisted writing
+- **Get Started** - Overview, how it works, first order guide
+- **Features** - Marketplaces, payments, tracking, delivery
+- **Security** - Privacy practices and wallet screening
+- **Support** - FAQ, contact info, roadmap
+- **API Reference** - Partner API (coming soon)
 
-Set up your AI coding tool to work with Mintlify:
+## Local Development
+
+This documentation is built with [Mintlify](https://mintlify.com).
+
+### Prerequisites
+
+Install Mintlify CLI:
 
 ```bash
-npx skills add https://mintlify.com/docs
+npm i -g mintlify
 ```
 
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
+### Run Locally
 
-See the [AI tools guides](/ai-tools) for tool-specific setup.
+Start the development server:
 
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
-npm i -g mint
-```
-
-Run the following command at the root of your documentation, where your `docs.json` is located:
-
-```
+```bash
 mint dev
 ```
 
-View your local preview at `http://localhost:3000`.
+The docs will be available at `http://localhost:3000`.
 
-## Publishing changes
+### Check Links
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
+Verify all internal and external links:
 
-## Need help?
+```bash
+mint broken-links
+```
 
-### Troubleshooting
+## Project Structure
 
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
+```
+.
+├── docs.json                 # Mintlify configuration
+├── overview.mdx              # Landing page
+├── how-it-works.mdx          # Process explanation
+├── first-order.mdx           # Getting started guide
+├── features/                 # Feature documentation
+│   ├── marketplaces.mdx
+│   ├── payments.mdx
+│   ├── tracking.mdx
+│   └── delivery.mdx
+├── security/                 # Security and privacy
+│   ├── privacy.mdx
+│   └── wallet-screening.mdx
+├── support/                  # Support resources
+│   ├── faq.mdx
+│   ├── contact.mdx
+│   └── roadmap.mdx
+└── api-reference/            # API documentation
+    └── introduction.mdx
+```
 
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+## Writing Guidelines
+
+See [AGENTS.md](./AGENTS.md) for:
+- Terminology standards
+- Style preferences
+- Content boundaries
+- Brand voice guidelines
+
+Key principles:
+- Use active voice and second person ("you")
+- Keep content concise and direct
+- Be realistic, not marketing-heavy
+- State facts confidently without overselling
+- Be transparent about limitations
+
+## Contributing
+
+Contributions are welcome! Please:
+
+1. Follow the style guide in AGENTS.md
+2. Test locally with `mint dev`
+3. Check for broken links with `mint broken-links`
+4. Keep content under 70vh per page (40vh for simple pages)
+5. Use realistic examples and avoid fake-sounding content
+
+## Official Links
+
+- **Website**: [sp3ndpay.shop](https://sp3ndpay.shop)
+- **Documentation**: [docs.sp3ndpay.shop](https://docs.sp3ndpay.shop)
+- **Telegram**: [t.me/Sp3ndPay](https://t.me/Sp3ndPay)
+- **X/Twitter**: [@Sp3ndPay](https://x.com/Sp3ndPay)
+
+## License
+
+See [LICENSE](./LICENSE) for details.

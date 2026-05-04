@@ -1,0 +1,199 @@
+---
+title: "Authentication"
+description: "Authenticate API requests with server-side API keys"
+---
+
+## Overview
+
+All Sp3ndPay API requests require authentication using a Bearer token. API keys are server-side only and should never be exposed in browser code.
+
+## API Key Format
+
+API keys follow this format:
+
+```txt
+sp3ndpay_live_xxxxxxxxxxxxxxxxxx
+```
+
+Test environment keys use a different prefix:
+
+```txt
+sp3ndpay_test_xxxxxxxxxxxxxxxxxx
+```
+
+## Authentication Header
+
+Include your API key in the `Authorization` header of every request:
+
+```bash
+Authorization: Bearer sp3ndpay_live_xxxxxxxxxxxxxxxxxx
+```
+
+## Example Request
+
+```bash
+curl https://api.sp3ndpay.shop/v1/products/preview \
+  -H "Authorization: Bearer sp3ndpay_live_xxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://www.amazon.com/dp/B0CDEMO123"
+  }'
+```
+
+## Security Best Practices
+
+<Warning>
+  Never expose API keys in client-side code, public repositories, or browser applications.
+</Warning>
+
+### Backend-Only Usage
+
+API keys should only be used from your backend server:
+
+```javascript
+// ✅ Good - Backend server
+const response = await fetch('https://api.sp3ndpay.shop/v1/products/preview', {
+  method: 'POST',
+  headers: {
+    'Authorization': `Bearer ${process.env.SP3NDPAY_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({ url: productUrl })
+});
+```
+
+```javascript
+// ❌ Bad - Frontend code
+const apiKey = 'sp3ndpay_live_xxx'; // Never do this!
+```
+
+### Environment Variables
+
+Store API keys in environment variables:
+
+```bash
+# .env file
+SP3NDPAY_API_KEY=sp3ndpay_live_xxxxxxxxxxxxxxxxxx
+```
+
+Never commit `.env` files to version control.
+
+### Key Rotation
+
+Rotate API keys regularly:
+
+1. Generate a new API key
+2. Update your application with the new key
+3. Test that the new key works
+4. Revoke the old key
+
+## Getting API Keys
+
+<Note>
+  API access is currently in private beta. Contact us on Telegram to request access.
+</Note>
+
+To request API access:
+
+1. Join our [Telegram community](https://t.me/Sp3ndPay)
+2. Describe your use case and expected volume
+3. Receive your API key and tier assignment
+
+## API Key Tiers
+
+| Tier | Rate Limit | Features |
+|------|------------|----------|
+| **Free** | 60 req/min | Basic endpoints, test mode |
+| **Pro** | 600 req/min | All endpoints, priority support |
+| **Enterprise** | Custom | Custom limits, SLA, dedicated support |
+
+## Test Mode
+
+Test mode keys allow you to:
+
+- Test API integration without real orders
+- Simulate different order states
+- Test error handling
+- Validate request/response formats
+
+Test mode keys use the prefix `sp3ndpay_test_` and do not create real orders or process payments.
+
+## Authentication Errors
+
+### Invalid API Key
+
+```json
+{
+  "error": {
+    "code": "invalid_api_key",
+    "message": "The API key provided is invalid or has been revoked.",
+    "request_id": "req_abc123"
+  }
+}
+```
+
+**HTTP Status**: `401 Unauthorized`
+
+### Missing API Key
+
+```json
+{
+  "error": {
+    "code": "missing_api_key",
+    "message": "No API key provided in Authorization header.",
+    "request_id": "req_abc123"
+  }
+}
+```
+
+**HTTP Status**: `401 Unauthorized`
+
+### Expired API Key
+
+```json
+{
+  "error": {
+    "code": "expired_api_key",
+    "message": "This API key has expired. Generate a new key.",
+    "request_id": "req_abc123"
+  }
+}
+```
+
+**HTTP Status**: `401 Unauthorized`
+
+## Rate Limiting
+
+When you exceed your rate limit:
+
+```json
+{
+  "error": {
+    "code": "rate_limit_exceeded",
+    "message": "Rate limit exceeded. Retry after 60 seconds.",
+    "request_id": "req_abc123"
+  }
+}
+```
+
+**HTTP Status**: `429 Too Many Requests`
+
+Rate limit headers are included in all responses:
+
+```txt
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 0
+X-RateLimit-Reset: 1620000000
+```
+
+## IP Whitelisting
+
+Enterprise tier customers can restrict API key usage to specific IP addresses:
+
+1. Provide your server IP addresses
+2. Keys will only work from whitelisted IPs
+3. Requests from other IPs will be rejected
+
+<Card title="Preview Product Endpoint" icon="arrow-right" href="/api-reference/preview-product">
+  Start making API requests
+</Card>

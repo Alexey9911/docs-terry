@@ -1,33 +1,134 @@
 ---
-title: 'Introduction'
-description: 'Example section for showcasing API endpoints'
+title: "API Overview"
+description: "Partner API for integrating Sp3ndPay checkout into your application"
 ---
 
-<Note>
-  If you're not looking to build API reference documentation, you can delete
-  this section by removing the api-reference folder.
-</Note>
+## Introduction
 
-## Welcome
+The Sp3ndPay API enables developers to integrate crypto checkout functionality for Amazon and eBay products into their own applications. Turn marketplace URLs into crypto-payable orders with a simple REST API.
 
-There are two ways to build API documentation: [OpenAPI](https://mintlify.com/docs/api-playground/openapi/setup) and [MDX components](https://mintlify.com/docs/api-playground/mdx/configuration). For the starter kit, we are using the following OpenAPI specification.
+## Base URL
 
-<Card
-  title="Plant Store Endpoints"
-  icon="leaf"
-  href="https://github.com/mintlify/starter/blob/main/api-reference/openapi.json"
->
-  View the OpenAPI specification file
-</Card>
+All API requests should be made to:
 
-## Authentication
+```txt
+https://api.sp3ndpay.shop/v1
+```
 
-All API endpoints are authenticated using Bearer tokens and picked up from the specification file.
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Product Preview" icon="eye">
+    Fetch product details before creating orders
+  </Card>
+  <Card title="Cart Management" icon="cart-shopping">
+    Create and configure checkout carts
+  </Card>
+  <Card title="Order Processing" icon="file-invoice">
+    Generate orders and payment instructions
+  </Card>
+  <Card title="Real-time Tracking" icon="truck-fast">
+    Monitor order status and delivery progress
+  </Card>
+</CardGroup>
+
+## Authentication Required
+
+All API endpoints require authentication using a server-side API key. See [Authentication](/api-reference/authentication) for details.
+
+<Warning>
+  API keys should never be exposed in browser code. Always call the Sp3ndPay API from your backend server.
+</Warning>
+
+## Supported Operations
+
+The API supports the following workflow:
+
+<Steps>
+  <Step title="Preview Product">
+    Fetch product details from an Amazon or eBay URL to show users before checkout.
+  </Step>
+  <Step title="Create Cart">
+    Generate a checkout cart with pricing, shipping, and tax estimates.
+  </Step>
+  <Step title="Create Order">
+    Convert the cart into an order with delivery details and payment instructions.
+  </Step>
+  <Step title="Track Order">
+    Monitor order status from Created to Delivered using the order ID.
+  </Step>
+</Steps>
+
+## Response Format
+
+All API responses use JSON format:
 
 ```json
-"security": [
-  {
-    "bearerAuth": []
+{
+  "data": {
+    // Response data
   }
-]
+}
 ```
+
+Errors follow a consistent format:
+
+```json
+{
+  "error": {
+    "code": "error_code",
+    "message": "Human-readable error message",
+    "request_id": "req_xxxxxxxxx"
+  }
+}
+```
+
+## Rate Limits
+
+API rate limits apply per API key:
+
+| Tier | Requests per Minute |
+|------|---------------------|
+| **Free** | 60 |
+| **Pro** | 600 |
+| **Enterprise** | Custom |
+
+Rate limit headers are included in all responses:
+
+```txt
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 45
+X-RateLimit-Reset: 1620000000
+```
+
+## Supported Marketplaces
+
+The API currently supports:
+
+- **Amazon**: All regions (US, UK, CA, DE, FR, etc.)
+- **eBay**: Buy It Now listings only
+
+## Payment Assets
+
+Orders can be paid with:
+
+- **SOL** - Solana native token
+- **USDC** - USD Coin stablecoin
+- **USDT** - Tether stablecoin
+
+## Getting Started
+
+<Card title="Authentication Setup" icon="key" href="/api-reference/authentication">
+  Learn how to authenticate your API requests
+</Card>
+
+## Need Help?
+
+<CardGroup cols={2}>
+  <Card title="Join Telegram" icon="paper-plane" href="https://t.me/Sp3ndPay">
+    Get support from the community
+  </Card>
+  <Card title="View Errors" icon="triangle-exclamation" href="/api-reference/errors">
+    Understand error codes and responses
+  </Card>
+</CardGroup>
